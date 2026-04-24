@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animales del Mar Recortables</title>
+    <style>
+        /* Estilos web */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #fff9c4;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        h1 {
+            color: #ff9800;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .print-btn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .print-btn:hover {
+            background-color: #388e3c;
+            transform: scale(1.05);
+        }
+
+        .hoja-impresion {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .grid-recortables {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+            padding: 20px;
+        }
+
+        .recorte {
+            border: 3px dashed #999;
+            border-radius: 15px;
+            padding: 30px 10px;
+            background-color: #fcfcfc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            page-break-inside: avoid;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        
+        .recorte:hover {
+            transform: scale(1.05);
+            background-color: #e0f7fa;
+            border-color: #00bcd4;
+        }
+        
+        .recorte:active {
+            transform: scale(0.95);
+        }
+
+        .recorte span {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        .recorte p {
+            font-size: 22px;
+            color: #333;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* Ocultar elementos innecesarios al momento de Imprimir */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .header {
+                display: none; /* No imprimimos el encabezado ni el botón */
+            }
+            .hoja-impresion {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>✂️ Material Recortable: Animales del Mar</h1>
+        <p>¡Imprime esta página en tamaño carta o A4 y diviértete recortando tus propios animales del mar!</p>
+        <button onclick="window.print()" class="print-btn">🖨️ Imprimir ahora</button>
+    </div>
+    <div class="hoja-impresion">
+        <div class="grid-recortables">
+            <div class="recorte" onclick="playSound('¡Iii, iii! Soy un delfín saltarín.')"><span>🐬</span><p>Delfín</p></div>
+            <div class="recorte" onclick="playSound('Lento pero seguro, soy una tortuga marina.')"><span>🐢</span><p>Tortuga</p></div>
+            <div class="recorte" onclick="playSound('¡Hola! Soy un pulpo y tengo ocho abrazos para darte.')"><span>🐙</span><p>Pulpo</p></div>
+            <div class="recorte" onclick="playSound('¡Clip clop! Soy un cangrejo caminando de lado.')"><span>🦀</span><p>Cangrejo</p></div>
+            <div class="recorte" onclick="playSound('¡Glu glu! Soy un pez nadando por el arrecife.')"><span>🐠</span><p>Pez</p></div>
+            <div class="recorte" onclick="playSound('¡Auuuooo! Soy una gran ballena cantando en el océano.')"><span>🐳</span><p>Ballena</p></div>
+        </div>
+    </div>
+    <script>
+        function playSound(textToSpeak) {
+            // Verificar que el navegador soporta SpeechSynthesis
+            if ('speechSynthesis' in window) {
+                // Cancelar cualquier audio anterior
+                window.speechSynthesis.cancel();
+                
+                // Configurar el nuevo mensaje de voz
+                const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = 'es-ES'; // Idioma español
+                utterance.pitch = 1.3;    // Tono más agudo, para los niños
+                utterance.rate = 1.0;     // Velocidad normal
+                
+                // Reproducir el sonido
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Tu navegador no soporta el audio: " + textToSpeak);
+            }
+        }
+    </script>
+</body>
+</html>
